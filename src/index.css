@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --color-void: #0A0A0F;
+  --color-abyss: #0D0D1A;
+  --color-surface: #111120;
+  --color-panel: #16162A;
+  --color-border: #FFFFFF;
+  --color-neon: #4D7CFE;
+  --color-purple: #A855F7;
+  --color-acid: #FACC15;
+  --color-danger: #EF4444;
+  --color-muted: #6B7280;
+  --color-subtle: #374151;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0A0A0F;
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4D7CFE;
+  border: 1px solid #ffffff;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A855F7;
+}
+
+/* Scanline overlay */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Flicker animation */
+@keyframes flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 1;
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  10% { transform: translate(-3px, 2px); }
+  20% { transform: translate(3px, -2px); }
+  30% { transform: translate(-3px, 2px); }
+  40% { transform: translate(3px, -2px); }
+  50% { transform: translate(0); }
+  100% { transform: translate(0); }
+}
+
+@keyframes pulse-neon {
+  0%, 100% { box-shadow: 4px 4px 0px #4D7CFE; }
+  50% { box-shadow: 6px 6px 0px #4D7CFE, 0 0 20px rgba(77, 124, 254, 0.4); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-flicker {
+  animation: flicker 8s infinite;
+}
+
+.animate-glitch {
+  animation: glitch 0.4s ease-in-out;
+}
+
+.animate-pulse-neon {
+  animation: pulse-neon 2s ease-in-out infinite;
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Brutal shadows */
+.shadow-brutal {
+  box-shadow: 4px 4px 0px #ffffff;
+}
+
+.shadow-brutal-neon {
+  box-shadow: 4px 4px 0px #4D7CFE;
+}
+
+.shadow-brutal-purple {
+  box-shadow: 4px 4px 0px #A855F7;
+}
+
+.shadow-brutal-acid {
+  box-shadow: 4px 4px 0px #FACC15;
+}
+
+.shadow-brutal-danger {
+  box-shadow: 4px 4px 0px #EF4444;
+}
+
+.shadow-brutal-lg {
+  box-shadow: 6px 6px 0px #ffffff;
+}
+
+.shadow-brutal-neon-lg {
+  box-shadow: 6px 6px 0px #4D7CFE;
+}
+
+.shadow-brutal-purple-lg {
+  box-shadow: 6px 6px 0px #A855F7;
+}
+
+/* No select on decorative elements */
+.no-select {
+  user-select: none;
+}
